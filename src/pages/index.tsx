@@ -21,14 +21,13 @@ export default function Home(): React.JSX.Element {
     { label: 'My skills', href: '#my-skills' },
     { label: 'My projects', href: '#my-projects' },
     { label: 'Contact', href: '#contact' },
-    { label: 'Blog', href: useBaseUrl('/blog') },
   ];
 
   // Technical skills displayed in the MySkills grid with hover details
   const skills: SkillItem[] = [
     {
       name: 'HTML',
-      iconSrc: useBaseUrl('/img/portfolio/html.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card HTML.svg'),
       usageDetails: [
         'Semantic page structure',
         'Accessible landmarks & forms',
@@ -37,7 +36,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'CSS',
-      iconSrc: useBaseUrl('/img/portfolio/css.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card  CSS.svg'),
       usageDetails: [
         'Responsive Flexbox & Grid layouts',
         'Scoped CSS Modules',
@@ -46,7 +45,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'Static site generator',
-      iconSrc: useBaseUrl('/img/portfolio/docusaurus.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card Docusauros.svg'),
       usageDetails: [
         'Docusaurus portfolio & blog setup',
         'Markdown technical documentation',
@@ -55,7 +54,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'Python',
-      iconSrc: useBaseUrl('/img/portfolio/python.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card Python.svg'),
       usageDetails: [
         'Automation & utility scripts',
         'REST API development',
@@ -64,7 +63,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'Shell scripting',
-      iconSrc: useBaseUrl('/img/portfolio/shell.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card Shell scripting.svg'),
       usageDetails: [
         'Bash automation workflows',
         'Server & environment setup',
@@ -73,7 +72,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'Yaml',
-      iconSrc: useBaseUrl('/img/portfolio/yaml.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card Yaml.svg'),
       usageDetails: [
         'GitHub Actions workflow files',
         'Docker Compose configurations',
@@ -82,7 +81,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'Container',
-      iconSrc: useBaseUrl('/img/portfolio/docker.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card Container.svg'),
       usageDetails: [
         'Multi-container Docker setups',
         'Hardened container images',
@@ -91,7 +90,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'CI/CD with GitHub Actions',
-      iconSrc: useBaseUrl('/img/portfolio/github-actions.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/CD.svg'),
       usageDetails: [
         'Automated builds and tests',
         'Pre-built actions for common tasks',
@@ -101,7 +100,7 @@ export default function Home(): React.JSX.Element {
     },
     {
       name: 'IT Security',
-      iconSrc: useBaseUrl('/img/portfolio/security.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
       usageDetails: [
         'OWASP vulnerability analysis',
         'Secret management with env vars',
@@ -113,95 +112,134 @@ export default function Home(): React.JSX.Element {
   // Featured DevSecOps projects linked to Docusaurus documentation pages and GitHub repositories
   const projects: ProjectItem[] = [
     {
+      id: 'v-server-setup',
+      title: 'V-Server-Setup',
+      imageSrc: useBaseUrl('/img/portofolio/V-Server-Setup.png'), // Prüfe exakt, ob die Datei .png oder .PNG heißt!
+      tags: [
+        {
+          label: 'Linux and SSH',
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Shell scripting.svg'),
+        },
+        {
+          label: 'Nginx as web server',
+          iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
+        },
+      ],
+      description:
+        'Configure SSH key based access and disable password authentication. Install and configure a web server (NGINX). Install and configure git.',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/MinecraftServer/blob/main/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/MinecraftServer',
+    },
+    {
       id: 'baby-tools',
       title: 'Baby Tools',
-      imageSrc: useBaseUrl('/img/portfolio/baby-tools.png'),
+      imageSrc: useBaseUrl('/img/portofolio/img_Projekt5.png'),
       tags: [
-        { label: 'Python', iconSrc: useBaseUrl('/img/portfolio/python.svg') },
+        { label: 'Python', iconSrc: useBaseUrl('/img/portofolio/Skil card Python.svg') },
         {
           label: 'Container',
-          iconSrc: useBaseUrl('/img/portfolio/docker.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Container.svg'),
         },
       ],
       description:
         'Automated utility scripts and containerized tools designed to streamline everyday workflows.',
-      docsUrl: useBaseUrl('/docs/baby-tools'),
-      githubUrl: 'https://github.com',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/baby-tools-world/blob/main/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/baby-tools-world',
     },
+    {
+      id: 'Conduit Deployment',
+      title: 'Conduit Deployment',
+      imageSrc: useBaseUrl('/img/portofolio/img_Projekt4.png'), // Prüfe exakt, ob die Datei .png oder .PNG heißt!
+      tags: [
+        {
+          label: 'CI/CD with Github Actions',
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Shell scripting.svg'),
+        },
+        {
+          label: 'Docker compose',
+          iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
+        },
+      ],
+      description:
+        'Containerization a full-stack web application consisting of Django backend,Angular frontend client and PostgreSQL database.Automated delivery process.',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/Conduit-Deployment/blob/main/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/Conduit-Deployment',
+    },
+
     {
       id: 'truck-signs-api',
       title: 'Truck Signs API',
-      imageSrc: useBaseUrl('/img/portfolio/truck-signs.png'),
+      imageSrc: useBaseUrl('/img/portofolio/img_Projekt2.png'),
       tags: [
-        { label: 'Python', iconSrc: useBaseUrl('/img/portfolio/python.svg') },
+        { label: 'Python', iconSrc: useBaseUrl('/img/portofolio/Skil card Python.svg') },
         {
           label: 'IT Security',
-          iconSrc: useBaseUrl('/img/portfolio/security.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
         },
       ],
       description:
         'RESTful API service built with security-first principles, automated testing, and CI/CD pipelines.',
-      docsUrl: useBaseUrl('/docs/truck-signs-api'),
-      githubUrl: 'https://github.com',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/truck-signs-api/blob/main/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/truck-signs-api/',
     },
     {
       id: 'juice-shop-meister',
       title: 'Juice Shop Meister',
-      imageSrc: useBaseUrl('/img/portfolio/juice-shop.png'),
+      imageSrc: useBaseUrl('/img/portofolio/Owasp juice Shop.png'),
       tags: [
         {
           label: 'IT Security',
-          iconSrc: useBaseUrl('/img/portfolio/security.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
         },
         {
           label: 'Shell scripting',
-          iconSrc: useBaseUrl('/img/portfolio/shell.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Shell scripting.svg'),
         },
       ],
       description:
         'Security analysis and automated vulnerability remediation exercises based on OWASP Juice Shop.',
-      docsUrl: useBaseUrl('/docs/juice-shop-meister'),
-      githubUrl: 'https://github.com',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/MY-DSO-BLOG/blob/main/Juice%20Shop%20Master/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/MY-DSO-BLOG/tree/main/Juice%20Shop%20Master',
     },
     {
       id: 'minecraft',
       title: 'Project Minecraft',
-      imageSrc: useBaseUrl('/img/portfolio/minecraft.png'),
+      imageSrc: useBaseUrl('/img/portofolio/img_Projekt6.png'),
       tags: [
-        { label: 'Yaml', iconSrc: useBaseUrl('/img/portfolio/yaml.svg') },
+        { label: 'Yaml', iconSrc: useBaseUrl('/img/portofolio/Skil card Yaml.svg') },
         {
           label: 'Shell scripting',
-          iconSrc: useBaseUrl('/img/portfolio/shell.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Shell scripting.svg'),
         },
         {
           label: 'IT Security',
-          iconSrc: useBaseUrl('/img/portfolio/security.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card IT Security.svg'),
         },
         {
           label: 'Container',
-          iconSrc: useBaseUrl('/img/portfolio/docker.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Container.svg'),
         },
       ],
       description:
         'Containerized Minecraft server infrastructure automated via YAML configurations and shell scripts with hardened security defaults.',
-      docsUrl: useBaseUrl('/docs/minecraft'),
-      githubUrl: 'https://github.com',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/MinecraftServer/blob/main/README.md'),
+      githubUrl: 'https://github.com/Erikogeek/MinecraftServer',
     },
     {
       id: 'wordpress-hosten',
       title: 'WordPress hosten',
-      imageSrc: useBaseUrl('/img/portfolio/wordpress.png'),
+      imageSrc: useBaseUrl('/img/portofolio/img_Projekt2.png'),
       tags: [
         {
           label: 'Container',
-          iconSrc: useBaseUrl('/img/portfolio/docker.svg'),
+          iconSrc: useBaseUrl('/img/portofolio/Skil card Container.svg'),
         },
-        { label: 'Yaml', iconSrc: useBaseUrl('/img/portfolio/yaml.svg') },
+        { label: 'Yaml', iconSrc: useBaseUrl('/img/portofolio/Skil card Yaml.svg') },
       ],
       description:
         'Production-ready multi-container WordPress deployment using Docker Compose and automated backups.',
-      docsUrl: useBaseUrl('/docs/wordpress-hosten'),
-      githubUrl: 'https://github.com',
+      docsUrl: useBaseUrl('https://github.com/Erikogeek/Wordpress'),
+      githubUrl: 'https://github.com/Erikogeek/Wordpress',
     },
   ];
 
@@ -210,22 +248,22 @@ export default function Home(): React.JSX.Element {
     {
       label: 'zfouedjio@yahoo.de',
       href: 'mailto:zfouedjio@yahoo.de',
-      iconSrc: useBaseUrl('/img/portfolio/mail.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/mail.png'),
     },
     {
       label: 'GitHub',
-      href: 'https://github.com/Erikogeek',
-      iconSrc: useBaseUrl('/img/portfolio/github.svg'),
+      href: 'https://github.com/Erikogeek?tab=repositories',
+      iconSrc: useBaseUrl('/img/github.svg'),
     },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/eric-fouedjio-00131821b/',
-      iconSrc: useBaseUrl('/img/portfolio/linkedin.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/linkedin.png'),
     },
     {
       label: 'Xing',
       href: 'https://www.xing.com/profile/Eric_Fouedjio/web_profiles?nwt_nav=profile_icon',
-      iconSrc: useBaseUrl('/img/portfolio/xing.svg'),
+      iconSrc: useBaseUrl('/img/portofolio/xing.png'),
     },
   ];
 
@@ -240,7 +278,7 @@ export default function Home(): React.JSX.Element {
           description="Passionate about building secure, automated cloud infrastructure and CI/CD pipelines. Always eager to learn new DevSecOps practices and improve software reliability."
           ctaLabel="Contact me"
           ctaHref="#contact"
-          profileImageSrc={useBaseUrl('/img/portfolio/profile.png')}
+          profileImageSrc={useBaseUrl('/img/portofolio/profile..jpg')}
           profileImageAlt="Portrait photo of Eric Fouedjio"
         />
         <MySkills title="My skills" skills={skills} />
