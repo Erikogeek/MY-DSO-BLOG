@@ -1,0 +1,46 @@
+/* Centered footer layout */
+.footer {
+  background-color: #212529;
+  color: #94a3b8;
+  padding: 2rem 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Vertical pill-shaped scroll-to-top button */
+.scrollTopBtn {
+  width: 34px;
+  height: 54px;
+  border-radius: 9999px;
+  border: 1px solid #94a3b8;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.scrollTopBtn:hover {
+  border-color: #ffffff;
+  transform: translateY(-3px);
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.legalLink {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.legalLink:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
