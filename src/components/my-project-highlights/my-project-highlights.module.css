@@ -119,10 +119,12 @@
 }
 
 .projectImage {
-  width: 260px;
-  height: 190px;
+  width: 360px;
+  height: auto;
+  max-height: 240px;
   object-fit: cover;
   border-radius: 12px;
+  padding:0.4em;
   flex-shrink: 0;
 }
 
