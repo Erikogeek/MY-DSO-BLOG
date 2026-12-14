@@ -1,396 +1,329 @@
-# My Developer Blog
+# My Developer Blog & DevSecOps Portfolio (`MY-DSO-BLOG`)
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+This website is built using [Docusaurus](https://docusaurus.io), a modern static website generator, and extends the existing developer blog with a modular, responsive **React & TypeScript Portfolio** hosted on **GitHub Pages**.
 
-## Repository Description
-
-This repository hosts a developer blog built with Docusaurus. It includes tools and scripts for creating, managing, and deploying static web content. The software supports rapid local development, customizable theming, and seamless deployment to platforms like GitHub Pages or NGINX.
-## Steps of my Developper Blog
-The project paket came from Developer Akademie and I copied it in my own repository named MY-DSO-BLOG.
-
-# 1- clone my repository with my local computer. 
-
-To do this, I need to creat a SSH-key using this command:
-  ```
- ssh-keygen -t ed25519 -C "user_email_adresse"
-   ```
-
-- 't' describe the typ of Key
-- 'ed25519' is a modern, secure and compact SSH-Key-typ
-- 'C' add to your key your email.
-
-# 2- to check if the creating of SSH-Key was succes
-
- Enter file in which to save the key
-
-2- to check if the creating of SSH-Key was succes, Enter file in which to save the key
-
-   ```
-  $ C:\Users\username\.ssh\id_ed25519
-    ```
-  
-   ```
-you will find two files:
--'id_ed25519' ---> private Key
-- 'id_ed25519.pub' --> Public-Key
-
-It is more important to note that you never give your private-key. 
-The public-key will be used for server or Github.
-- id_ed25519 ---> private Key.
-- id_ed25519.pub --> Public-Key.
-It is more important to note that you never give your private-key. The public-key will be used for server or Github.
-
-To show your public-Key, enter this command:
-
-
-```
-$ cat C: /user/username/.ssh/id_ed25519.pub
-$ cat C: /user/username/.ssh/id_ed25519.pub
-```
-
-After this, the public-key can be set in Github. this will be save by SSH-Key in Github.
-
-# 3- The project can be save from Github to the local computer and cloned with following command:
-
-3- The project can be save from Github to the local computer and cloned with following command:
-
-```
-$ git clone git@github.com:Erikogeek/MY-DSO-BLOG.git
-```
-
-
-your keep the same folder name.
-Open now your Visual studio Code and open the project folder.
-With the command
-
-
-```
-$ code .
-```
-$ code .
-you can start the project.
-
-## Creating of feature branch from main branch in Github named Setup-Blog.
- the first thing to do hier is to check in which branch your are.
-
- ```
- $ git branch
- ```
-You will see something like :*main. This '*' shows that you are in actual branch.
-Now you need to logout in the main branch and create the feature branch Setup_blog and stay there.
-
-```
-$ git checkout -b feature/Setup-Blog
-```
-Now is the feature branch created.
-
-## Feature branch to Github load
-
-```
-$ git push -u origin feature/Setup-blog
-```
-The Github sees like this:
-GitHub
-├── main
-└── feature/Setup-Blog
-## Excetution of Modifications
-In the visual studio code we can adapt modifications in our blog.
-
-After modification in our feature branch we use:
-
-```
-$ git status
-```
-To see all files our project that were modificated.
-To execut the Modification in our local device we enter the following command:
-
-```
-$ git add <filename>
-```
-and then
-
-```
-$git commit -m "hier message of modifications"
-```
-
-Nun we enter 
-
-```
-$ git push
-```
-to push the modifications in Github.
-
-## creation of Pull-request
-
-Pull request is a demande on the Teams for checking. 
-It connects the main branch and the feature branch.
-
-After execution modifications we can use the button "Compare & Pull request" to create a new Pull request.
-this means saving the modification from feature branch in main. Adding the description of request and clic of creation.
-
-
-```
-ssh-keygen -t ed25519 -C "github-v-server"
-```
+---
 
 ## Table of Contents
 
+- [Repository Description](#repository-description)
+- [Repository Files & Structure](#repository-files--structure)
+- [Quickstart](#quickstart)
+  - [Prerequisites](#prerequisites)
+  - [How to Start](#how-to-start)
+  - [SSH Key Setup for GitHub](#ssh-key-setup-for-github)
+- [Usage & Configuration](#usage--configuration)
+  - [Customizing Portfolio Sections](#customizing-portfolio-sections)
+  - [Adding Assets, Docs & Blog Posts](#adding-assets-docs--blog-posts)
+  - [Environment Variables & Docusaurus Config](#environment-variables--docusaurus-config)
+- [Git Workflow & CLI Commands Reference](#git-workflow--cli-commands-reference)
+  - [Creating Feature Branches & Pull Requests](#creating-feature-branches--pull-requests)
+  - [NPM Development, Build & Test Commands](#npm-development-build--test-commands)
+- [Building the Project](#building-the-project)
+- [Running Tests](#running-tests)
+- [Deployment](#deployment)
+  - [Deploy to GitHub Pages (Automated CI/CD)](#deploy-to-github-pages-automated-cicd)
+  - [Manual Deployment to GitHub Pages](#manual-deployment-to-github-pages)
+  - [Deploying using NGINX](#deploying-using-nginx)
+- [Security & Code Conventions](#security--code-conventions)
 
-- [My Developer Blog](#my-developer-blog)
-  - [Repository Description](#repository-description)
-  - [Table of Contents](#table-of-contents)
-  - [Quickstart](#quickstart)
-    - [Prerequisites](#prerequisites)
-  - [Repository Structure](#repository-structure)
-  - [Deployment](#deployment)
-    - [Deploy to Github Pages](#deploy-to-github-pages)
-    - [Deploying using NGINX](#deploying-using-nginx)
-    - [Contributing](#contributing)
+---
+
+## Repository Description
+
+The purpose of this repository is to host a personal DevSecOps portfolio alongside a technical Docusaurus blog and project documentation. Originally initialized from the Developer Akademie project package and migrated to `MY-DSO-BLOG`, it enables rapid local development, modular React component architecture, automated unit testing, and continuous deployment to GitHub Pages or NGINX.
+
+Key features:
+- **Six Modular Portfolio Sections:** `Header`, `Hero`, `MySkills`, `MyProjectHighlights`, `Contact`, and `Footer`, assembled in `src/pages/index.tsx`.
+- **Interactive UI:** Hover/focus skill detail cards (*"How I used this skill"*) and a dynamic project highlight switcher linking directly to `/docs` documentation pages and GitHub repositories.
+- **Automated CI/CD & Quality Gates:** TypeScript strict typechecking (`npm run typecheck`), Jest unit tests (`npm test`), and automated GitHub Pages deployment via GitHub Actions.
+
+---
+
+## Repository Files & Structure
+
+Every directory and file present in this repository is listed and described below:
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       ├── check-open-pr.yaml          # CI check verifying that feature branches have an open Pull Request
+│       ├── create-pr.yaml              # Automates Pull Request creation when pushing to feature branches
+│       ├── deploy.yaml                 # Runs typecheck, Jest tests, Docusaurus build, and deploys to GitHub Pages
+│       └── main.yml                    # Main CI/CD workflow triggering deploy.yaml on push/PR to main
+├── blog/                               # Markdown blog posts for the Docusaurus blog
+├── docs/                               # Markdown project documentation referenced in sidebars.ts
+├── src/
+│   ├── components/
+│   │   ├── header/
+│   │   │   ├── index.tsx               # Sticky navigation bar component (Header)
+│   │   │   └── header.module.css       # Scoped CSS Module for Header
+│   │   ├── hero/
+│   │   │   ├── index.tsx               # Hero banner with introduction, CTA button, and portrait (Hero)
+│   │   │   └── hero.module.css         # Scoped CSS Module for Hero
+│   │   ├── my-skills/
+│   │   │   ├── index.tsx               # Responsive skill grid with hover usage details (MySkills)
+│   │   │   └── my-skills.module.css    # Scoped CSS Module for MySkills
+│   │   ├── my-project-highlights/
+│   │   │   ├── index.tsx               # Interactive project showcase switcher (MyProjectHighlights)
+│   │   │   └── my-project-highlights.module.css # Scoped CSS Module for MyProjectHighlights
+│   │   ├── contact/
+│   │   │   ├── index.tsx               # Contact section with opportunities and social links (Contact)
+│   │   │   └── contact.module.css      # Scoped CSS Module for Contact
+│   │   ├── footer/
+│   │   │   ├── index.tsx               # Footer with smooth scroll-to-top button and legal link (Footer)
+│   │   │   └── footer.module.css       # Scoped CSS Module for Footer
+│   │   ├── HomepageFeatures/           # Default Docusaurus starter component (preserved)
+│   │   └── tests/
+│   │       └── portofolio.test.tsx     # Jest & React Testing Library unit tests for all 6 sections
+│   ├── css/
+│   │   └── custom.css                  # Global Docusaurus Infima theme overrides
+│   └── pages/
+│       ├── index.tsx                   # Main portfolio landing page assembling all sections
+│       ├── index.module.css            # Base typography and smooth scrolling styles for index.tsx
+│       └── markdown-page.md            # Default Docusaurus sample Markdown page
+├── static/
+│   └── img/
+│       ├── portofolio/                 # Portfolio skill cards (.svg), social icons, screenshots (.png), and profile photo
+│       └── *.svg / *.png / *.ico       # Default Docusaurus branding images and favicon
+├── .gitignore                          # Excludes node_modules, build outputs, and .env files from Git
+├── docusaurus.config.ts                # Main Docusaurus configuration (URL, baseUrl, navbar, footer, presets)
+├── example.env                         # Template for environment variables copied to .env during CI builds
+├── jest.config.js                      # Jest configuration for jsdom, ts-jest, and CSS Module mapping
+├── jest.setup.ts                       # Jest DOM test matcher setup (@testing-library/jest-dom)
+├── package.json                        # Project metadata, npm scripts, and dependencies
+├── package-lock.json                   # Deterministic dependency lockfile for npm ci
+├── README.md                           # Project documentation (this file)
+├── sidebars.ts                         # Sidebar navigation configuration for /docs
+└── tsconfig.json                       # TypeScript compiler configuration extending @docusaurus/tsconfig
+```
+
+---
 
 ## Quickstart
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v16 or later recommended)
-- [pnpm](https://pnpm.io/) (package manager for faster and more efficient dependency handling)
-- [Docker](https://www.docker.com/products/docker-desktop) (only required if [deploying using NGINX](#deploying-using-nginx))
+- **Node.js** `v20.0.0` or later (LTS recommended)
+- **npm** `v10.0.0` or later
+- **Git** with configured SSH access to GitHub
+- **Docker** (only required if deploying via NGINX container)
 
-1. Installation
+### How to Start
 
-1- clone my repository with my local computer. To do this, I need to creat a SSH-key using this command:
-  ```
- ssh-keygen -t ed25519 -C "user_email_adresse"
+1. **Clone the repository to your local machine:**
+   ```bash
+   git clone git@github.com:Erikogeek/MY-DSO-BLOG.git
+   cd MY-DSO-BLOG
    ```
-- t describe the typ of Key
-- ed25519 is a modern, secure and compact SSH-Key-typ
-- C add to your key your email.
 
-2- to check if the creating of SSH-Key was succes, Enter file in which to save the key
+2. **Open the project in Visual Studio Code (optional):**
+   ```bash
+   code .
    ```
-  $ C:\Users\username\.ssh\id_ed25519
-    ```
-you will find two files:
-id_ed25519 ---> private Key
-id_ed25519.pub --> Public-Key
-It is more important to note that you never give your private-key. The public-key will be used for server or Github.
-To show your public-Key, enter this command:
-```
-§ cat C: /user/username/.ssh/id_ed25519.pub
 
-```
-After this, the public-key can be set in Github. this will be save by SSH-Key in Github.
+3. **Install exact project dependencies:**
+   ```bash
+   npm ci
+   ```
 
-3- The project can be save from Github to the local computer and cloned with following command:
-```
-$ git clone git@github.com:Erikogeek/MY-DSO-BLOG.git
-```
-your keep the same folder name.
-Open now your Visual studio Code and open the project folder.
-With the command
-````
-§ code .
-```
-you can start the project.
+4. **Create a local `.env` file from `example.env`:**
+   ```bash
+   cp example.env .env
+   ```
 
-# Creating of feature branch from main branch in Github named Setup-Blog.
+5. **Start the local development server:**
+   ```bash
+   npm start
+   ```
+   Open `http://localhost:3000/MY-DSO-BLOG/` in your browser. Changes to React components or Markdown files trigger automatic hot-reloading.
 
- the first thing to do hier is to check in which branch your are.
+### SSH Key Setup for GitHub
 
- ```
- $ git branch
- ```
+1. **Generate an Ed25519 SSH key pair:**
+   ```bash
+   ssh-keygen -t ed25519 -C "your_email@example.com"
+   ```
+   - `-t ed25519`: Specifies the modern, secure Ed25519 algorithm.
+   - `-C`: Adds your email address as a label.
 
-You will see something like :*main. 
-this '*' shows that you are in actual branch.
-Now you need to logout in the main branch and create the 
-feature branch Setup_blog and stay there.
+2. **Verify the generated key files inside `~/.ssh/` (e.g., `C:\Users\<username>\.ssh\`):**
+   - `id_ed25519`: Private key (**never share or commit this file**).
+   - `id_ed25519.pub`: Public key (added to GitHub under **Settings → SSH and GPG keys**).
 
-```
-$ git checkout -b feature/Setup-Blog
-```
+3. **Display your public key:**
+   ```bash
+   cat ~/.ssh/id_ed25519.pub
+   ```
 
-Now is the feature branch created.
+---
 
-# Feature branch to Github load
+## Usage & Configuration
 
-```
-$ git push -u origin feature/Setup-blog
-```
+### Customizing Portfolio Sections
 
-The Github sees like this:
-GitHub
-├── main
-└── feature/Setup-Blog
+All portfolio content is centrally configured via strictly typed arrays and props inside **`src/pages/index.tsx`**:
+- **Navigation Links (`navItems`):** Add, edit, or remove anchor links (`#about-me`, `#my-skills`, `#my-projects`, `#contact`) or internal routes (`/blog`).
+- **Hero Section (`<Hero />`):** Modify `greeting`, `name`, `role`, `description`, `ctaLabel`, `ctaHref`, and `profileImageSrc`.
+- **Technical Skills (`skills`):** Add, edit, or remove `SkillItem` objects (`name`, `iconSrc`, and `usageDetails` bullet points displayed when hovering or focusing a card).
+- **Project Highlights (`projects`):** Add or update `ProjectItem` entries (`id`, `title`, `imageSrc`, `tags`, `description`, `docsUrl`, and `githubUrl`).
+- **Contact Links (`contactLinks`):** Update email (`mailto:`) or external social profile URLs (GitHub, LinkedIn, Xing).
 
-## Excetution of Modifications
-In the visual studio code we can adapt modifications in our blog
-After modification in our feature branch we use:
+### Adding Assets, Docs & Blog Posts
 
-```
-$ git status
-```
-to see all files our project that were modificated.
-To execut the Modification in our local device 
-we enter the following command:
+- **Portfolio Images & Icons:** Place custom icons and screenshots inside `static/img/portofolio/` and reference them with `useBaseUrl('/img/portofolio/<filename>')` so paths resolve properly under `/MY-DSO-BLOG/`.
+- **Documentation:** Add Markdown files to `docs/` and link them from `projects` via `docsUrl: useBaseUrl('/docs/<slug>')`.
+- **Blog Posts:** Add Markdown files to `blog/`; Docusaurus automatically generates routes and RSS feeds.
 
-```
-$ git add <filename>
-```
+### Environment Variables & Docusaurus Config
 
-and then
+- **Environment Variables:** Store sensitive values or runtime configuration in `.env` (using `example.env` as a template). Never commit `.env` or secrets to Git.
+- **Docusaurus Configuration (`docusaurus.config.ts`):** Configure `url: 'https://github.io'`, `baseUrl: '/MY-DSO-BLOG/'`, `organizationName: 'Erikogeek'`, and `projectName: 'MY-DSO-BLOG'`.
 
-```
-$ git commit -m "hier message of modifications"
-```
-Nun we enter 
+---
 
-```
-$ git push
-```
+## Git Workflow & CLI Commands Reference
 
-to push the modifications in Github.
+### Creating Feature Branches & Pull Requests
 
-# creation of Pull-request
+Every feature or component in this repository is developed on an isolated `feature/*` branch and merged into `main` via a Pull Request:
 
-Pull request is a demande on the Teams for checking. 
-It connects the main branch and the feature branch.
-After execution modifications we can use the button "Compare & Pull request" 
-to create a new Pull request.
-This means saving the modification from feature branch in main. 
-Adding the description of request and clic of creation.
+```bash
+# 1. Check your current branch (* indicates active branch)
+git branch
 
+# 2. Switch to main and fetch the latest remote changes
+git switch main
+git pull origin main
 
-```
-$ ssh-keygen -t ed25519 -C "github-v-server"
+# 3. Create and switch to a new feature branch
+git switch -c feature/<feature-name>
+
+# 4. Inspect modified and untracked files
+git status
+
+# 5. Stage files and commit changes with a descriptive message
+git add <path-or-file>
+git commit -m "feat: describe your modification"
+
+# 6. Push the feature branch to GitHub
+git push -u origin feature/<feature-name>
 ```
 
-## Repository Structure
+After pushing, open GitHub, click **Compare & pull request**, add a clear summary of your changes, create the Pull Request, and merge it into `main`.
 
-The repository is organized as follows:
+### NPM Development, Build & Test Commands
 
-- `blog/`: Contains markdown files for blog posts. 
-Blog-related metadata is automatically picked up by the Docusaurus configuration.
-- `docs/`: Contains markdown files for documentation. 
-These files are referenced in `sidebars.ts` to define the sidebar structure.
-- `src/`: Contains custom React components, CSS,
- and JavaScript for additional functionality or theming.
-- `static/`: Stores static assets (e.g., images, icons) served directly without processing.
-- `sidebars.ts`: Configures the structure of sidebars in the documentation section.
-- `docusaurus.config.ts`: Main configuration file for customizing 
-and managing Docusaurus behavior.
-- `build/`: Generated after running the `pnpm build` command. 
-Contains the static website files ready for deployment.
+```bash
+# Install dependencies cleanly from package-lock.json
+npm ci
 
-New content can be added as follows:
+# Start local development server with hot-reload
+npm start
 
-- Add new documentation files to the `docs/` folder.
-- Add new blog posts to the `blog/` folder. No additional configuration is required.
+# Run TypeScript strict compiler check (without emitting files)
+npm run typecheck
+
+# Run Jest unit tests for all React portfolio components
+npm test
+
+# Build optimized static production files into build/
+npm run build
+
+# Serve the production build locally for verification
+npm run serve
+
+# Clear Docusaurus generated cache and temporary files
+npm run clear
+```
+
+---
+
+## Building the Project
+
+Before pushing changes or deploying, verify that TypeScript compiles cleanly and the production bundle builds without broken links:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+To inspect the generated production site locally:
+
+```bash
+npm run serve
+```
+
+---
+
+## Running Tests
+
+Automated component unit tests are implemented using **Jest** and **React Testing Library** in `src/components/tests/portofolio.test.tsx`. They verify rendering, link attributes, interactive project tab switching, and scroll-to-top behavior across all six portfolio sections.
+
+Execute the test suite:
+```bash
+npm test
+```
+
+---
 
 ## Deployment
 
-### Deploy to Github Pages
+### Deploy to GitHub Pages (Automated CI/CD)
 
-To deploy using SSH:
+This repository automatically builds, tests, and deploys to **GitHub Pages** via `.github/workflows/main.yml` and `.github/workflows/deploy.yaml` whenever changes are pushed or merged into `main`:
 
+1. Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** in your GitHub repository.
+2. Push or merge a Pull Request into `main`.
+3. GitHub Actions automatically executes:
+   - `npm install --frozen-lockfile`
+   - `cp example.env .env`
+   - `npm run typecheck`
+   - `npm test`
+   - `npm run build`
+   - Deploys the artifact to `https://github.io`.
+
+### Manual Deployment to GitHub Pages
+
+If you ever need to trigger a manual deployment from your local machine:
+
+```bash
+# Deploy using SSH
+USE_SSH=true npm run deploy
+
+# Or deploy using HTTPS credentials
+GIT_USER=Erikogeek npm run deploy
 ```
-$ USE_SSH=true pnpm deploy
-```
-
-To deploy without using SSH, run:
-
-```
-$ GIT_USER=<Your GitHub username> pnpm deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build
- the website and push to the `gh-pages` branch.
 
 ### Deploying using NGINX
 
-To deploy the site using NGINX and Docker, follow this [guide](./docs/guides/deploy-docusaurus-with-docker-and-nginx.md)
+To serve the static `build/` output with NGINX (e.g., on a Linux V-Server or inside a Docker container):
 
-
-##Newwwwwwwwwwwwwww Documentation
-
-# DevSecOps Learning Diary
-
-This website is built using [Docusaurus](https://docusaurus.io/),
- a modern static website generator. It documents my learning progress, projects, 
- and work in the field of DevSecOps during my training at Developer Akademie.
-
-## Repository Description
-
-This repository hosts my personal DevSecOps learning diary, blog, and portfolio.
- It uses Docusaurus to create and manage static documentation 
- and blog content with a custom theme and automated GitHub Pages deployment.
-
-## Table of Contents
-
-- [DevSecOps Learning Diary](#devsecops-learning-diary)
-  - [Repository Description](#repository-description)
-  - [Table of Contents](#table-of-contents)
-  - [Quickstart](#quickstart)
-    - [Prerequisites](#prerequisites)
-  - [Repository Structure](#repository-structure)
-  - [Deployment](#deployment)
-  - [Further References](#further-references)
-
-## Quickstart
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) (v16 or later recommended)
-- [pnpm](https://pnpm.io/)
-
-1. Install the dependencies:
-
+1. Build the static site:
    ```bash
-   pnpm install
+   npm run build
+   ```
+2. Copy the contents of `build/` to your NGINX web root (e.g., `/var/www/my-dso-blog/`) and configure NGINX:
+   ```nginx
+   server {
+       listen 80;
+       server_name _;
+       root /var/www/my-dso-blog;
+       index index.html;
+
+       location / {
+           try_files $uri $uri/ /index.html;
+       }
+   }
    ```
 
-2. Start the local development server:
+---
 
-   ```bash
-   pnpm start
-   ```
+## Security & Code Conventions
 
-   This command starts a local development server and opens the website in a browser. 
-   Most changes are reflected live without restarting the server.
-
-3. Create a production build:
-
-   ```bash
-   pnpm build
-   ```
-
-   This command generates the static website in the `build` directory.
-
-## Repository Structure
-
-The repository is organized as follows:
-
-- `blog/`: Contains Markdown files for blog posts.
-- `docs/`: Contains Markdown and MDX files for documentation and project pages.
-- `src/`: Contains custom React components, CSS, 
-and JavaScript for additional functionality and theming.
-- `static/`: Stores static assets such as images and icons.
-- `sidebars.ts`: Configures the structure of the documentation sidebars.
-- `docusaurus.config.ts`: Contains the main website configuration.
-- `build/`: Generated after running `pnpm build`; 
-contains the static website files ready for deployment.
-
-New content can be added as follows:
-
-- Add documentation files to the `docs/` folder.
-- Add blog posts to the `blog/` folder.
-
-## Deployment
-
-The website is automatically deployed to GitHub Pages through a preconfigured GitHub Actions workflow 
-whenever a commit is pushed to the main branch.
-
-## Further References
-
-- [Project Documentation](docs/projects/docusaurus-blog.md)
-- [Docusaurus Documentation](https://docusaurus.io/docs)
-- [Developer Akademie Docusaurus Template](https://github.com/spmse/dev-blog-template)
+- **Secret Hygiene:** No SSH keys, passwords, API tokens, or private IP addresses are stored in the repository. Sensitive values are injected exclusively via environment variables (`.env` is excluded via `.gitignore`).
+- **Pull Request Discipline:** All features were developed in separate `feature/*` branches and merged into `main` through Pull Requests.
+- **Component & TypeScript Standards:**
+  - Every section resides in a `kebab-case` directory under `src/components/` with `index.tsx` (`PascalCase` component) and a scoped `<component>.module.css` file.
+  - Explicit TypeScript `interface` definitions are used throughout; `any` is strictly avoided.
