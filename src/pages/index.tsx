@@ -127,8 +127,8 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Configure SSH key based access and disable password authentication. Install and configure a web server (NGINX). Install and configure git.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/MinecraftServer/blob/main/README.md'),
-      githubUrl: 'https://github.com/Erikogeek/MinecraftServer',
+      docsUrl: useBaseUrl('docs/projects/v-server'),
+      githubUrl: 'https://github.com/Erikogeek/MY-DSO-BLOG/tree/feature/v-server-setup',
     },
     {
       id: 'baby-tools',
@@ -143,7 +143,7 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Automated utility scripts and containerized tools designed to streamline everyday workflows.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/baby-tools-world/blob/main/README.md'),
+      docsUrl: useBaseUrl('docs/projects/baby-tools-world'),
       githubUrl: 'https://github.com/Erikogeek/baby-tools-world',
     },
     {
@@ -162,7 +162,7 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Containerization a full-stack web application consisting of Django backend,Angular frontend client and PostgreSQL database.Automated delivery process.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/Conduit-Deployment/blob/main/README.md'),
+      docsUrl: useBaseUrl('docs/projects/conduit-deployment'),
       githubUrl: 'https://github.com/Erikogeek/Conduit-Deployment',
     },
 
@@ -179,13 +179,13 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'RESTful API service built with security-first principles, automated testing, and CI/CD pipelines.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/truck-signs-api/blob/main/README.md'),
+      docsUrl: useBaseUrl('docs/projects/truck-signs-api'),
       githubUrl: 'https://github.com/Erikogeek/truck-signs-api/',
     },
     {
       id: 'juice-shop-meister',
       title: 'Juice Shop Meister',
-      imageSrc: useBaseUrl('/img/portofolio/Owasp juice Shop.png'),
+      imageSrc: useBaseUrl('/img/portofolio/Owasp Juice Shop.png'),
       tags: [
         {
           label: 'IT Security',
@@ -198,7 +198,7 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Security analysis and automated vulnerability remediation exercises based on OWASP Juice Shop.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/MY-DSO-BLOG/blob/main/Juice%20Shop%20Master/README.md'),
+      docsUrl: useBaseUrl('docs/projects/juice-shop-master'),
       githubUrl: 'https://github.com/Erikogeek/MY-DSO-BLOG/tree/main/Juice%20Shop%20Master',
     },
     {
@@ -222,7 +222,7 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Containerized Minecraft server infrastructure automated via YAML configurations and shell scripts with hardened security defaults.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/MinecraftServer/blob/main/README.md'),
+      docsUrl: useBaseUrl('docs/projects/minecraft-server'),
       githubUrl: 'https://github.com/Erikogeek/MinecraftServer',
     },
     {
@@ -238,7 +238,7 @@ export default function Home(): React.JSX.Element {
       ],
       description:
         'Production-ready multi-container WordPress deployment using Docker Compose and automated backups.',
-      docsUrl: useBaseUrl('https://github.com/Erikogeek/Wordpress'),
+      docsUrl: useBaseUrl('docs/projects/wordpress'),
       githubUrl: 'https://github.com/Erikogeek/Wordpress',
     },
   ];
@@ -278,7 +278,7 @@ export default function Home(): React.JSX.Element {
           description="Passionate about building secure, automated cloud infrastructure and CI/CD pipelines. Always eager to learn new DevSecOps practices and improve software reliability."
           ctaLabel="Contact me"
           ctaHref="#contact"
-          profileImageSrc={useBaseUrl('/img/portofolio/profile..jpg')}
+          profileImageSrc={useBaseUrl('/img/portofolio/profile.jpg')}
           profileImageAlt="Portrait photo of Eric Fouedjio"
         />
         <MySkills title="My skills" skills={skills} />
