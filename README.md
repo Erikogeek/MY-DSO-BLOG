@@ -1,105 +1,55 @@
-# My Developer Blog & DevSecOps Portfolio (`MY-DSO-BLOG`)
+# My Personal Portfolio
 
-This website is built using [Docusaurus](https://docusaurus.io), a modern static website generator, and extends the existing developer blog with a modular, responsive **React & TypeScript Portfolio** hosted on **GitHub Pages**.
-
----
+This repository holds my personal portfolio and learning diary from DevSecOps training at the Developer Akademie. It is built using a Figma design and [Docusaurus](https://docusaurus.io). Docusaurus is a modern static website generator, and extends the existing developer blog with a modular, responsive **React & TypeScript Portfolio**, automatically deployed to **GitHub Pages** at `https://erikogeek.github.io/MY-DSO-BLOG/`.
 
 ## Table of Contents
 
-- [Repository Description](#repository-description)
 - [Repository Files & Structure](#repository-files--structure)
 - [Quickstart](#quickstart)
   - [Prerequisites](#prerequisites)
   - [How to Start](#how-to-start)
-  - [SSH Key Setup for GitHub](#ssh-key-setup-for-github)
-- [Usage & Configuration](#usage--configuration)
-  - [Customizing Portfolio Sections](#customizing-portfolio-sections)
+- [Usage and Customization ](#usage-and-customization)
+  - [Portfolio Sections](#portfolio-sections)
+  - [Docusaurus Configuration](#docusaurus-configuration)
   - [Adding Assets, Docs & Blog Posts](#adding-assets-docs--blog-posts)
-  - [Environment Variables & Docusaurus Config](#environment-variables--docusaurus-config)
-- [Git Workflow & CLI Commands Reference](#git-workflow--cli-commands-reference)
+- [Git Workflow](#git-workflow)
   - [Creating Feature Branches & Pull Requests](#creating-feature-branches--pull-requests)
-  - [NPM Development, Build & Test Commands](#npm-development-build--test-commands)
-- [Building the Project](#building-the-project)
-- [Running Tests](#running-tests)
+- [NPM Development](#npm-development)
 - [Deployment](#deployment)
-  - [Deploy to GitHub Pages (Automated CI/CD)](#deploy-to-github-pages-automated-cicd)
-  - [Manual Deployment to GitHub Pages](#manual-deployment-to-github-pages)
-  - [Deploying using NGINX](#deploying-using-nginx)
+  - [GitHub Actions CI/CD](#github-actions-ci-cd)
+  - [Deployment Workflow](#deployment-workflow)
+  - [GitHub Pages Configuration](#github-pages-configuration)
 - [Security & Code Conventions](#security--code-conventions)
-
----
-
-## Repository Description
-
-The purpose of this repository is to host a personal DevSecOps portfolio alongside a technical Docusaurus blog and project documentation. Originally initialized from the Developer Akademie project package and migrated to `MY-DSO-BLOG`, it enables rapid local development, modular React component architecture, automated unit testing, and continuous deployment to GitHub Pages or NGINX.
-
-Key features:
-- **Six Modular Portfolio Sections:** `Header`, `Hero`, `MySkills`, `MyProjectHighlights`, `Contact`, and `Footer`, assembled in `src/pages/index.tsx`.
-- **Interactive UI:** Hover/focus skill detail cards (*"How I used this skill"*) and a dynamic project highlight switcher linking directly to `/docs` documentation pages and GitHub repositories.
-- **Automated CI/CD & Quality Gates:** TypeScript strict typechecking (`npm run typecheck`), Jest unit tests (`npm test`), and automated GitHub Pages deployment via GitHub Actions.
-
----
 
 ## Repository Files & Structure
 
 Every directory and file present in this repository is listed and described below:
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       ├── check-open-pr.yaml          # CI check verifying that feature branches have an open Pull Request
-│       ├── create-pr.yaml              # Automates Pull Request creation when pushing to feature branches
-│       ├── deploy.yaml                 # Runs typecheck, Jest tests, Docusaurus build, and deploys to GitHub Pages
-│       └── main.yml                    # Main CI/CD workflow triggering deploy.yaml on push/PR to main
-├── blog/                               # Markdown blog posts for the Docusaurus blog
-├── docs/                               # Markdown project documentation referenced in sidebars.ts
-├── src/
-│   ├── components/
-│   │   ├── header/
-│   │   │   ├── index.tsx               # Sticky navigation bar component (Header)
-│   │   │   └── header.module.css       # Scoped CSS Module for Header
-│   │   ├── hero/
-│   │   │   ├── index.tsx               # Hero banner with introduction, CTA button, and portrait (Hero)
-│   │   │   └── hero.module.css         # Scoped CSS Module for Hero
-│   │   ├── my-skills/
-│   │   │   ├── index.tsx               # Responsive skill grid with hover usage details (MySkills)
-│   │   │   └── my-skills.module.css    # Scoped CSS Module for MySkills
-│   │   ├── my-project-highlights/
-│   │   │   ├── index.tsx               # Interactive project showcase switcher (MyProjectHighlights)
-│   │   │   └── my-project-highlights.module.css # Scoped CSS Module for MyProjectHighlights
-│   │   ├── contact/
-│   │   │   ├── index.tsx               # Contact section with opportunities and social links (Contact)
-│   │   │   └── contact.module.css      # Scoped CSS Module for Contact
-│   │   ├── footer/
-│   │   │   ├── index.tsx               # Footer with smooth scroll-to-top button and legal link (Footer)
-│   │   │   └── footer.module.css       # Scoped CSS Module for Footer
-│   │   ├── HomepageFeatures/           # Default Docusaurus starter component (preserved)
-│   │   └── tests/
-│   │       └── portofolio.test.tsx     # Jest & React Testing Library unit tests for all 6 sections
-│   ├── css/
-│   │   └── custom.css                  # Global Docusaurus Infima theme overrides
-│   └── pages/
-│       ├── index.tsx                   # Main portfolio landing page assembling all sections
-│       ├── index.module.css            # Base typography and smooth scrolling styles for index.tsx
-│       └── markdown-page.md            # Default Docusaurus sample Markdown page
-├── static/
-│   └── img/
-│       ├── portofolio/                 # Portfolio skill cards (.svg), social icons, screenshots (.png), and profile photo
-│       └── *.svg / *.png / *.ico       # Default Docusaurus branding images and favicon
-├── .gitignore                          # Excludes node_modules, build outputs, and .env files from Git
-├── docusaurus.config.ts                # Main Docusaurus configuration (URL, baseUrl, navbar, footer, presets)
-├── example.env                         # Template for environment variables copied to .env during CI builds
-├── jest.config.js                      # Jest configuration for jsdom, ts-jest, and CSS Module mapping
-├── jest.setup.ts                       # Jest DOM test matcher setup (@testing-library/jest-dom)
-├── package.json                        # Project metadata, npm scripts, and dependencies
-├── package-lock.json                   # Deterministic dependency lockfile for npm ci
-├── README.md                           # Project documentation (this file)
-├── sidebars.ts                         # Sidebar navigation configuration for /docs
-└── tsconfig.json                       # TypeScript compiler configuration extending @docusaurus/tsconfig
-```
 
----
+| Path | Purpose |
+| --- | --- |
+| `src/` | The landing page and its six section components, the global stylesheet with the design tokens, the self-hosted Quicksand files, and the legal pages |
+| `docs/` | The documentation served by the site: `projects/` holds one report per training project, `knowledge-base/` the notes taken during the course, `guides/` the how-to pages |
+| `static/` | Assets copied to the site root: the portrait, the navbar avatar, the project screenshots, the skill and chip icons, the favicon, and `.nojekyll`, which stops GitHub Pages from running Jekyll over the output |
+| `blog/` | Example posts from the course template. The blog is built only with `BLOG_ENABLED=true` and is therefore not part of the published site |
+| `.github/workflows/` | The CI workflows, described under [Deployment](#deployment) |
+| `docusaurus.config.ts` | Site configuration: metadata, presets, theme and SVGR settings |
+| `sidebars.ts` | Sidebar definition; one `autogenerated` entry mirroring the `docs/` structure |
+| `package.json` | Dependencies and the npm scripts used above |
+| `package-lock.json` | The resolved dependency tree, committed so `npm ci` reproduces it exactly |
+| `tsconfig.json` | TypeScript configuration, extending `@docusaurus/tsconfig` |
+| `babel.config.js` | The Babel preset Docusaurus requires |
+| `example.env` | Template for `.env`, listing every deployment variable. Holds no secrets and is the only `*.env` file tracked |
+| `.nvmrc` | Node version, read by `nvm use` |
+| `Dockerfile` | Two-stage build that serves the site from NGINX |
+| `.dockerignore` | Keeps `node_modules/`, the git history, the workflows and local caches out of the build context |
+| `.gitignore` | Excludes `node_modules/`, `build/`, `.docusaurus/` and every `*.env` except `example.env` |
+| `.vscode/` | One setting, pointing the editor at the project's own TypeScript |
+| `LICENSE` | MIT licence |
+| `Portfolio_checkliste.pdf` | The requirements this project is graded against, with its state |
+| `Juice Shop Master` | the previous project of OWASP Juice Shop,  its report under `docs/projects/juice-shop-master/` |
+| `README.md` | This is the documentation file |
+
 
 ## Quickstart
 
@@ -107,223 +57,265 @@ Every directory and file present in this repository is listed and described belo
 
 - **Node.js** `v20.0.0` or later (LTS recommended)
 - **npm** `v10.0.0` or later
-- **Git** with configured SSH access to GitHub
-- **Docker** (only required if deploying via NGINX container)
+- **Git**: Version control system
+- **Visual Studio Code**: Recommended code editor.
+- **GitHub account**: Required to access and contribute to the repository
 
 ### How to Start
 
 1. **Clone the repository to your local machine:**
-   ```bash
+
+```bash
    git clone git@github.com:Erikogeek/MY-DSO-BLOG.git
    cd MY-DSO-BLOG
-   ```
+```
 
 2. **Open the project in Visual Studio Code (optional):**
-   ```bash
-   code .
-   ```
+
+```bash
+code .
+```
 
 3. **Install exact project dependencies:**
-   ```bash
+```bash
    npm ci
-   ```
+```
 
 4. **Create a local `.env` file from `example.env`:**
-   ```bash
+```bash
    cp example.env .env
-   ```
+```
 
 5. **Start the local development server:**
-   ```bash
+
+```bash
    npm start
-   ```
-   Open `http://localhost:3000/MY-DSO-BLOG/` in your browser. Changes to React components or Markdown files trigger automatic hot-reloading.
+```
+Open the following URL in your browser:
 
-### SSH Key Setup for GitHub
+`http://localhost:3000/MY-DSO-BLOG/` 
+    
+Changes to React components or Markdown files trigger automatic hot-reloading.
 
-1. **Generate an Ed25519 SSH key pair:**
-   ```bash
-   ssh-keygen -t ed25519 -C "your_email@example.com"
-   ```
-   - `-t ed25519`: Specifies the modern, secure Ed25519 algorithm.
-   - `-C`: Adds your email address as a label.
 
-2. **Verify the generated key files inside `~/.ssh/` (e.g., `C:\Users\<username>\.ssh\`):**
-   - `id_ed25519`: Private key (**never share or commit this file**).
-   - `id_ed25519.pub`: Public key (added to GitHub under **Settings → SSH and GPG keys**).
+## Usage and Customization 
 
-3. **Display your public key:**
-   ```bash
-   cat ~/.ssh/id_ed25519.pub
-   ```
+### Portfolio Sections
 
----
+Each portfolio section is isolated in its own kebab-case folder under `src/components/` with strongly typed TypeScript interfaces (no any types) and scoped CSS Modules:
 
-## Usage & Configuration
+| Section | Path | Stylesheet| Customization| 
+|---------|------|-----------|--------------|
+| Header | header/index.tsx | header.module.css | Modify navigation links, brand logo, or CTA targets in the component props/data array |
+| Hero | hero/index.tsx | hero.module.css | Update headline, role title, introduction text, and profile image path in static/img/ |
+| My Skills | my-skills/index.tsx | my-skills.module.css | SkillItem[] array to add/remove skills, SVG icons, or "How I used this skill" descriptions |
+| Project Highlights | my-project-highlights/index.tsx | my-project-highlights.module.css | Update the typed ProjectItem[] array to change project titles, tech stacks, /docs links, GitHub URLs, or preview images. |
+| Contact | contact/index.tsx | contact.module.css | Change email address, social links (GitHub, LinkedIn), and contact prompt text. |
+| Footer | footer/index.tsx | footer.module.css | Adjust copyright notice, legal links, and footer navigation items.|
 
-### Customizing Portfolio Sections
+To change the order of the sections or integrate another component, edit:
 
-All portfolio content is centrally configured via strictly typed arrays and props inside **`src/pages/index.tsx`**:
-- **Navigation Links (`navItems`):** Add, edit, or remove anchor links (`#about-me`, `#my-skills`, `#my-projects`, `#contact`) or internal routes (`/blog`).
-- **Hero Section (`<Hero />`):** Modify `greeting`, `name`, `role`, `description`, `ctaLabel`, `ctaHref`, and `profileImageSrc`.
-- **Technical Skills (`skills`):** Add, edit, or remove `SkillItem` objects (`name`, `iconSrc`, and `usageDetails` bullet points displayed when hovering or focusing a card).
-- **Project Highlights (`projects`):** Add or update `ProjectItem` entries (`id`, `title`, `imageSrc`, `tags`, `description`, `docsUrl`, and `githubUrl`).
-- **Contact Links (`contactLinks`):** Update email (`mailto:`) or external social profile URLs (GitHub, LinkedIn, Xing).
+`src/pages/index.tsx`.
+
+### Docusaurus Configuration
+
+The main configuration is managed in:
+
+``docusaurus.config.ts``
+
+The following settings control the website:
+
+| **element** | **description**|
+| ----------- | -------------- |
+| Site Metadata | Website title, description and favicon|
+| GitHub Pages Routing | Website URL and base URL |
+| Repository Information | GitHub organization and project name |
+| Theme Configuration | Appearance and color settings |
+| SVGR Configuration | Integration of SVG assets into React components |
+
+ Example GitHub pages configuration
+ - URL: 'https://erikogeek.github.io'
+ - baseUrl: '/MY-DSO-BLOG/'
+ - organizationName: 'Erikogeek'
+ - projectName: 'MY-DSO-BLOG'
+|
+
+Global colors and design variables can be customized in :
+
+`src/css/custom.css`
 
 ### Adding Assets, Docs & Blog Posts
 
-- **Portfolio Images & Icons:** Place custom icons and screenshots inside `static/img/portofolio/` and reference them with `useBaseUrl('/img/portofolio/<filename>')` so paths resolve properly under `/MY-DSO-BLOG/`.
-- **Documentation:** Add Markdown files to `docs/` and link them from `projects` via `docsUrl: useBaseUrl('/docs/<slug>')`.
-- **Blog Posts:** Add Markdown files to `blog/`; Docusaurus automatically generates routes and RSS feeds.
+- **Static Assets**
 
-### Environment Variables & Docusaurus Config
+Store images, icons, screenshots and other static resources in the `static/ directory`.
 
-- **Environment Variables:** Store sensitive values or runtime configuration in `.env` (using `example.env` as a template). Never commit `.env` or secrets to Git.
-- **Docusaurus Configuration (`docusaurus.config.ts`):** Configure `url: 'https://github.io'`, `baseUrl: '/MY-DSO-BLOG/'`, `organizationName: 'Erikogeek'`, and `projectName: 'MY-DSO-BLOG'`.
+Reference these assets in your React components using the appropriate Docusaurus static asset paths.
 
----
+- **Documentation**
 
-## Git Workflow & CLI Commands Reference
+Add Markdown or MDX documentation files under:
 
-### Creating Feature Branches & Pull Requests
+`docs/`
 
-Every feature or component in this repository is developed on an isolated `feature/*` branch and merged into `main` via a Pull Request:
+Organize project reports, knowledge-base articles and technical guides into their corresponding directories.
+
+The sidebar is configured in sidebars.ts and uses automatic documentation discovery.
+
+- **Blog Posts**
+
+Blog posts are stored under:
+
+`blog/`
+
+Their publication depends on the blog configuration in the Docusaurus project.
+
+## Git Workflow
+
+The project follows a `feature branch workflow` to keep development organized and changes traceable.
+
+Each feature or component is developed in a separate branch and integrated into main through a Pull Request.
+
+### Feature Branches and Pull Requests
+
+1. Check your current branch (* indicates active branch)
 
 ```bash
-# 1. Check your current branch (* indicates active branch)
 git branch
+```
 
-# 2. Switch to main and fetch the latest remote changes
+2. Switch to main branch
+```bash
 git switch main
+```
+3. Update the local main branch
+```bash
 git pull origin main
-
-# 3. Create and switch to a new feature branch
+```
+4. Create a new feature branch
+```bash
 git switch -c feature/<feature-name>
-
-# 4. Inspect modified and untracked files
+```
+5. Check modified and untracked files
+```bash
 git status
+```
+6. Stage the changes
 
-# 5. Stage files and commit changes with a descriptive message
-git add <path-or-file>
+```bash
+git add .
+```
+7. Commit the changes
+
+```bash
 git commit -m "feat: describe your modification"
+```
 
-# 6. Push the feature branch to GitHub
+8. Push the feature branch
+
+```bash
 git push -u origin feature/<feature-name>
 ```
 
-After pushing, open GitHub, click **Compare & pull request**, add a clear summary of your changes, create the Pull Request, and merge it into `main`.
+9. Create a Pull Request
 
-### NPM Development, Build & Test Commands
+Open the repository on GitHub and:
 
-```bash
-# Install dependencies cleanly from package-lock.json
-npm ci
+   1. Select Compare & pull request.
 
-# Start local development server with hot-reload
-npm start
+   2. Add a descriptive title and summary.
 
-# Run TypeScript strict compiler check (without emitting files)
-npm run typecheck
+   3. Review the changes.
 
-# Run Jest unit tests for all React portfolio components
-npm test
+   4. Create the Pull Request.
 
-# Build optimized static production files into build/
-npm run build
+   5. Merge the changes into main after successful checks.
 
-# Serve the production build locally for verification
-npm run serve
+This workflow helps maintain a clean Git history and supports collaborative development.
 
-# Clear Docusaurus generated cache and temporary files
-npm run clear
-```
+## NPM Development
 
----
+The Node Package Management manages and runs the development tasks of a JavaScript or TypeScript project.
 
-## Building the Project
+It provides commands to install dependencies, start the development server, run tests and build the website.
 
-Before pushing changes or deploying, verify that TypeScript compiles cleanly and the production bundle builds without broken links:
+The following npm commands are available for project development.
 
-```bash
-npm run typecheck
-npm run build
-```
-
-To inspect the generated production site locally:
-
-```bash
-npm run serve
-```
-
----
-
-## Running Tests
-
-Automated component unit tests are implemented using **Jest** and **React Testing Library** in `src/components/tests/portofolio.test.tsx`. They verify rendering, link attributes, interactive project tab switching, and scroll-to-top behavior across all six portfolio sections.
-
-Execute the test suite:
-```bash
-npm test
-```
-
----
+| Command | Description |
+| ------- | ----------- |
+| npm ci | installs dependencies from the lockfile |
+| npm start | starts the local development server |
+| npm run typecheck | checks TypeScript types without generating output files |
+| npm test | runs automaticad unit tests |
+| npm run build | generates the optimized production website in the build/ |
+| npm run serve | Serves the production build locally |
+| npm run clear | clears generated Docusaurus cache files |
 
 ## Deployment
 
-### Deploy to GitHub Pages (Automated CI/CD)
+The portfolio is hosted on GitHub Pages.
 
-This repository automatically builds, tests, and deploys to **GitHub Pages** via `.github/workflows/main.yml` and `.github/workflows/deploy.yaml` whenever changes are pushed or merged into `main`:
+Live website:
 
-1. Ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** in your GitHub repository.
-2. Push or merge a Pull Request into `main`.
-3. GitHub Actions automatically executes:
-   - `npm install --frozen-lockfile`
-   - `cp example.env .env`
-   - `npm run typecheck`
-   - `npm test`
-   - `npm run build`
-   - Deploys the artifact to `https://github.io`.
+`https://erikogeek.github.io/MY-DSO-BLOG/`
 
-### Manual Deployment to GitHub Pages
+### GitHub Actions CI/CD
 
-If you ever need to trigger a manual deployment from your local machine:
+The repository uses GitHub Actions to automate the build, testing and deployment process.
 
-```bash
-# Deploy using SSH
-USE_SSH=true npm run deploy
+The workflow is located in `.github/workflows/`
 
-# Or deploy using HTTPS credentials
-GIT_USER=Erikogeek npm run deploy
-```
+The deployment process is configured to run when changes are pushed and merged into main.
 
-### Deploying using NGINX
+### Deployment Workflow
 
-To serve the static `build/` output with NGINX (e.g., on a Linux V-Server or inside a Docker container):
+1. Changes are pushed and merged into main.
 
-1. Build the static site:
-   ```bash
-   npm run build
-   ```
-2. Copy the contents of `build/` to your NGINX web root (e.g., `/var/www/my-dso-blog/`) and configure NGINX:
-   ```nginx
-   server {
-       listen 80;
-       server_name _;
-       root /var/www/my-dso-blog;
-       index index.html;
+2. GitHub Actions starts the automated workflow.
 
-       location / {
-           try_files $uri $uri/ /index.html;
-       }
-   }
-   ```
+3. Project dependencies are installed.
 
----
+4. Environment configuration is prepared.
+
+5. TypeScript validation is executed.
+
+6. Automated unit tests are executed.
+
+7. The production website is built.
+
+8. The generated website is deployed to GitHub Pages.
+
+The CI/CD pipeline automatically runs the required validation, testing and production build steps before deployment.
+
+
+### GitHub Pages Configuration
+
+To enable deployment:
+
+1. Open the GitHub repository.
+
+2. Navigate to Settings → Pages.
+
+3. Select GitHub Actions as the deployment source.
+
+4. Push or merge changes into main.
+
+5. Check the workflow execution under the Actions tab.
+
+After a successful deployment, the updated portfolio is available at:
+
+`https://erikogeek.github.io/MY-DSO-BLOG/`
+
+
 
 ## Security & Code Conventions
 
-- **Secret Hygiene:** No SSH keys, passwords, API tokens, or private IP addresses are stored in the repository. Sensitive values are injected exclusively via environment variables (`.env` is excluded via `.gitignore`).
-- **Pull Request Discipline:** All features were developed in separate `feature/*` branches and merged into `main` through Pull Requests.
+- **Secret Hygiene:**
+ No SSH keys, passwords, API tokens, or private IP addresses are stored in the repository. Sensitive values are injected exclusively via environment variables (`.env` is excluded via `.gitignore`).
+
+- **Pull Request Discipline:**
+All features were developed in separate `feature/*` branches and merged into `main` through Pull Requests.
+
 - **Component & TypeScript Standards:**
   - Every section resides in a `kebab-case` directory under `src/components/` with `index.tsx` (`PascalCase` component) and a scoped `<component>.module.css` file.
   - Explicit TypeScript `interface` definitions are used throughout; `any` is strictly avoided.
