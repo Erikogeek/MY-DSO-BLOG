@@ -31,24 +31,30 @@ export default function Hero({
   return (
     <section id="about-me" className={styles.hero}>
       <div className={styles.container}>
-        {/* Left column: Introduction text and CTA button */}
-        <div className={styles.textContent}>
+        {/* Header group: Greeting, Name, Role */}
+        <div className={styles.headerGroup}>
           <p className={styles.greeting}>{greeting}</p>
           <h1 className={styles.name}>{name}</h1>
           <h2 className={styles.role}>{role}</h2>
-          <p className={styles.description}>{description}</p>
-          <a href={ctaHref} className={styles.ctaButton}>
-            {ctaLabel}
-          </a>
         </div>
 
-        {/* Right column: Profile image */}
+        {/* Profile image: Appears on the right on desktop, between title and description on mobile */}
         <div className={styles.imageWrapper}>
           <img
             src={profileImageSrc}
             alt={profileImageAlt}
             className={styles.profileImage}
           />
+        </div>
+
+        {/* Body group: Description and CTA button */}
+        <div className={styles.bodyGroup}>
+          <p className={styles.description}>{description}</p>
+          <div className={styles.ctaWrapper}>
+            <a href={ctaHref} className={styles.ctaButton}>
+              {ctaLabel}
+            </a>
+          </div>
         </div>
       </div>
     </section>
