@@ -285,7 +285,7 @@ export default function Home(): React.JSX.Element {
         <MyProjectHighlights
           title="My project highlights"
           projects={projects}
-          moreProjectsUrl={useBaseUrl('/docs/category/projects')}
+          moreProjectsUrl={useBaseUrl('/docs/projects/v-server')}
         />
         <Contact
           title="Contact me"

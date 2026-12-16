@@ -32,15 +32,15 @@ export interface MyProjectHighlightsProps {
 }
 
 /**
- * Interactive project showcase allowing users to switch between featured projects
- * and view their technologies, preview image, documentation link, and GitHub repo.
+ * Interactive project showcase allowing users to switch between featured projects on desktop,
+ * and displaying numbered project cards vertically on mobile.
  */
 export default function MyProjectHighlights({
   title,
   projects,
   moreProjectsUrl,
 }: MyProjectHighlightsProps): React.JSX.Element {
-  // Tracks the index of the currently selected project in the sidebar list
+  // Tracks the index of the currently selected project in the desktop sidebar list
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const activeProject = projects[selectedIndex];
 
@@ -48,7 +48,9 @@ export default function MyProjectHighlights({
     <section id="my-projects" className={styles.projectsSection}>
       <div className={styles.container}>
         <h2 className={styles.title}>{title}</h2>
-        <div className={styles.contentWrapper}>
+
+        {/* Desktop Interactive Project Switcher */}
+        <div className={styles.desktopContentWrapper}>
           {/* Left sidebar: Numbered project selector list */}
           <div className={styles.sidebar}>
             <ol className={styles.projectList}>
@@ -120,6 +122,60 @@ export default function MyProjectHighlights({
               </div>
             </div>
           )}
+        </div>
+
+        {/* Mobile Stacked Numbered Cards (matching mobile design) */}
+        <div className={styles.mobileCardsList}>
+          {projects.map((project, index) => (
+            <article key={project.id} className={styles.mobileCard}>
+              <h3 className={styles.mobileProjectTitle}>
+                {index + 1}. {project.title}
+              </h3>
+
+              <div className={styles.mobileTagList}>
+                {project.tags.map((tag) => (
+                  <span key={tag.label} className={styles.tagBadge}>
+                    <img
+                      src={tag.iconSrc}
+                      alt=""
+                      aria-hidden="true"
+                      className={styles.tagIcon}
+                    />
+                    {tag.label}
+                  </span>
+                ))}
+              </div>
+
+              <img
+                src={project.imageSrc}
+                alt=""
+                aria-hidden="true"
+                className={styles.mobileProjectImage}
+              />
+
+              <p className={styles.mobileProjectDescription}>
+                {project.description}
+              </p>
+
+              <div className={styles.mobileButtonGroup}>
+                <a href={project.docsUrl} className={styles.primaryBtn}>
+                  Documentation
+                </a>
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.secondaryBtn}
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
+          ))}
+
+          <a href={moreProjectsUrl} className={styles.mobileMoreLink}>
+            ↳ see more projects
+          </a>
         </div>
       </div>
     </section>
