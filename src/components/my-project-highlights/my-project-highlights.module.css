@@ -16,15 +16,16 @@
   margin: 0 0 3rem;
 }
 
-/* Side-by-side layout for project navigation and detail card */
-.contentWrapper {
+/* Side-by-side layout for project navigation and detail card on desktop */
+.desktopContentWrapper {
   display: flex;
   gap: 3rem;
   align-items: flex-start;
 }
 
 .sidebar {
-  min-width: 240px;
+  width: 250px;
+  flex-shrink: 0;
 }
 
 .projectList {
@@ -40,7 +41,7 @@
 .projectTab {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
   font-size: 1.05rem;
   cursor: pointer;
   padding: 0;
@@ -48,10 +49,10 @@
   transition: color 0.2s ease;
 }
 
-/* Highlights the currently active project tab */
+/* Highlights the currently active project tab in Figma accent cyan */
 .projectTab:hover,
 .activeTab {
-  color: #ffffff;
+  color: #2dd4bf;
   font-weight: 700;
 }
 
@@ -63,13 +64,17 @@
   margin-top: 0.5rem;
 }
 
-/* Dark slate detail card container */
+/* Dark slate detail card container with consistent min-height to prevent footer jumping */
 .detailCard {
   flex: 1;
-  background-color: #1e293b;
+  min-height: 360px;
+  background-color: #253447;
   border-radius: 16px;
   padding: 2rem;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .cardHeader {
@@ -85,6 +90,10 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tagList {
@@ -115,16 +124,15 @@
 .cardBody {
   display: flex;
   gap: 2rem;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
+/* Fixed uniform dimensions for all project preview images so layout height never shifts */
 .projectImage {
-  width: 360px;
-  height: auto;
-  max-height: 240px;
+  width: 340px;
+  height: 220px;
   object-fit: cover;
   border-radius: 12px;
-  padding:0.4em;
   flex-shrink: 0;
 }
 
@@ -132,7 +140,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 190px;
+  min-height: 220px;
   flex: 1;
 }
 
@@ -185,15 +193,81 @@
   color: #ffffff;
 }
 
-/* Responsive layout adjustments for smaller screens */
-@media (max-width: 900px) {
-  .contentWrapper,
-  .cardBody {
-    flex-direction: column;
+/* Hide mobile cards list on desktop */
+.mobileCardsList {
+  display: none;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .projectsSection {
+    padding: 3rem 1.5rem;
   }
 
-  .projectImage {
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .desktopContentWrapper {
+    display: none;
+  }
+
+  .mobileCardsList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 24px spacing between cards as requested by reviewer */
+  }
+
+  .mobileCard {
+    background-color: #253447;
+    border-radius: 24px; /* Rounded corners matching mobile design */
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobileProjectTitle {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .mobileTagList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mobileProjectImage {
     width: 100%;
-    height: auto;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  .mobileProjectDescription {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  .mobileButtonGroup {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .mobileMoreLink {
+    color: #ffffff;
+    text-decoration: underline;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-top: 0.5rem;
   }
 }

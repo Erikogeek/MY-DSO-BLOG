@@ -8,7 +8,7 @@ import Contact from '../contact';
 import Footer from '../footer';
 
 describe('Portfolio Components', () => {
-  test('Header renders all navigation links', () => {
+  test('Header renders all navigation links and mobile menu toggle', () => {
     render(
       <Header
         navItems={[
@@ -19,6 +19,9 @@ describe('Portfolio Components', () => {
     );
     expect(screen.getByText('About me')).toHaveAttribute('href', '#about-me');
     expect(screen.getByText('My skills')).toHaveAttribute('href', '#my-skills');
+    expect(
+      screen.getByRole('button', { name: 'Toggle navigation menu' })
+    ).toBeInTheDocument();
   });
 
   test('Hero renders name, role, description, CTA, and profile image', () => {
@@ -53,15 +56,15 @@ describe('Portfolio Components', () => {
         ]}
       />
     );
-    expect(screen.getByText('Python')).toBeInTheDocument();
-    expect(screen.getByText('Automation scripts')).toBeInTheDocument();
+    expect(screen.getAllByText('Python').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Automation scripts').length).toBeGreaterThan(0);
   });
 
   test('MyProjectHighlights switches active project on tab click', () => {
     render(
       <MyProjectHighlights
         title="My project highlights"
-        moreProjectsUrl="/docs/intro"
+        moreProjectsUrl="/docs/category/projects"
         projects={[
           {
             id: 'p1',
@@ -85,9 +88,15 @@ describe('Portfolio Components', () => {
       />
     );
 
-    expect(screen.getByText('First project description')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: '2. Project Two' }));
-    expect(screen.getByText('Second project description')).toBeInTheDocument();
+    const p1Tab = screen.getByRole('button', { name: '1. Project One' });
+    const p2Tab = screen.getByRole('button', { name: '2. Project Two' });
+
+    expect(p1Tab.className).toContain('activeTab');
+    expect(screen.getAllByText('First project description').length).toBeGreaterThan(0);
+
+    fireEvent.click(p2Tab);
+    expect(p2Tab.className).toContain('activeTab');
+    expect(screen.getAllByText('Second project description').length).toBeGreaterThan(0);
   });
 
   test('Contact renders opportunities and external links', () => {
