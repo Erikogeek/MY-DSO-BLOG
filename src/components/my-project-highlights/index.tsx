@@ -105,6 +105,8 @@ export default function MyProjectHighlights({
                   <div className={styles.buttonGroup}>
                     <a
                       href={activeProject.docsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={styles.primaryBtn}
                     >
                       Documentation
@@ -158,7 +160,12 @@ export default function MyProjectHighlights({
               </p>
 
               <div className={styles.mobileButtonGroup}>
-                <a href={project.docsUrl} className={styles.primaryBtn}>
+                <a
+                  href={project.docsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.primaryBtn}
+                >
                   Documentation
                 </a>
                 <a
